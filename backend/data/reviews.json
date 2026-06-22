@@ -1,0 +1,376 @@
+[
+  {
+    "id": "r-001",
+    "author": "Олександр К.",
+    "product": "Sony WH-1000XM5 Навушники бездротові чорні",
+    "product_id": "p-001",
+    "category": "Електроніка",
+    "rating": 2,
+    "date": "2026-05-10",
+    "text": "Замовив чорні навушники, а прийшли сірі. Крім того, якість звуку не відповідає заявленій — чую явний дисбаланс між вухами. Виглядають як підробка. У комплекті не було чохла для зберігання.",
+    "images": [
+      "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-002",
+    "author": "Марія П.",
+    "product": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "product_id": "p-002",
+    "category": "Смартфони",
+    "rating": 5,
+    "date": "2026-05-11",
+    "text": "Чудовий смартфон! Все повністю відповідає опису. Колір такий, як на фото. S Pen вже в комплекті — дуже зручно. Камера 200MP просто вражає. Упакований чудово, жодних пошкоджень. Рекомендую!",
+    "images": [
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600"
+    ],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-003",
+    "author": "Іван С.",
+    "product": "Apple MacBook Pro 16\" M3 Pro 512GB Space Black",
+    "product_id": "p-003",
+    "category": "Ноутбуки",
+    "rating": 3,
+    "date": "2026-05-12",
+    "text": "Ноутбук загалом працює, але на екрані є маленька тріщина в нижньому лівому куті. Не помітив відразу при отриманні, тільки вдома при детальному огляді. Колір відповідає, але такого дефекту не очікував.",
+    "images": [
+      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-004",
+    "author": "Ольга Т.",
+    "product": "Nike Air Max 270 чоловічі чорно-білі розмір 42",
+    "product_id": "p-004",
+    "category": "Взуття",
+    "rating": 4,
+    "date": "2026-05-13",
+    "text": "Кросівки виглядають саме так, як на фото. Якість матеріалу відмінна. Єдине зауваження — в коробці не було обіцяного запасного шнурка. Розмір відповідає таблиці. Підошва дійсно дуже м'яка.",
+    "images": [
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600"
+    ],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-005",
+    "author": "Петро Д.",
+    "product": "De'Longhi Magnifica Evo ECAM290.61.B кавоварка",
+    "product_id": "p-005",
+    "category": "Побутова техніка",
+    "rating": 1,
+    "date": "2026-05-13",
+    "text": "Прийшла кавоварка зовсім інша модель — не Magnifica Evo, а якийсь дешевий аналог без логотипу. Колір теж інший — сірий замість чорного. Явна підробка або пересортиця. Відправляю назад.",
+    "images": [
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
+    ],
+    "status": "rejected",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-006",
+    "author": "Надія В.",
+    "product": "Apple iPad Air 5 64GB Wi-Fi Blue",
+    "product_id": "p-006",
+    "category": "Планшети",
+    "rating": 5,
+    "date": "2026-05-14",
+    "text": "Планшет ідеальний! Колір синій саме такий, як я очікувала. Екран яскравий, чіп M1 — все дуже швидко. Упаковка заводська, нова. Apple Pencil куплений окремо, сумісність підтверджую — все чудово.",
+    "images": [
+      "https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?w=600"
+    ],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-007",
+    "author": "Роман Г.",
+    "product": "Adidas Ultraboost 22 жіночі білі розмір 38",
+    "product_id": "p-007",
+    "category": "Взуття",
+    "rating": 2,
+    "date": "2026-05-14",
+    "text": "Замовляв білі Ultraboost, прийшли із жовтим відтінком — явно не Cloud White. На підошві є подряпини, схоже що б/у. Розмір 38 відповідає, але якість незадовільна. Низька якість не відповідає ціні.",
+    "images": [
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-008",
+    "author": "Катерина М.",
+    "product": "LG 55\" OLED C3 4K Smart TV 2023",
+    "product_id": "p-008",
+    "category": "Побутова техніка",
+    "rating": 5,
+    "date": "2026-05-15",
+    "text": "Телевізор перевершив усі очікування. OLED-панель просто фантастична — чорний колір ідеальний, контрастність неймовірна. Доставили акуратно, упакований відмінно. webOS зручний. HDR-контент виглядає приголомшливо.",
+    "images": [
+      "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600"
+    ],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-009",
+    "author": "Сергій Б.",
+    "product": "Fjällräven Kånken рюкзак 16L Ox Red",
+    "product_id": "p-009",
+    "category": "Спорт та відпочинок",
+    "rating": 2,
+    "date": "2026-05-15",
+    "text": "Колір зовсім не Ox Red — прийшов яскраво помаранчевий. Матеріал відрізняється від оригінального Vinylon F — відчуття дешевого поліестеру. Логотип криво пришитий. Підозрюю підробку. Відсутні комплектуючі — не було сидіння-подушки.",
+    "images": [
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-010",
+    "author": "Юлія К.",
+    "product": "Dyson V15 Detect Absolute пилосос бездротовий",
+    "product_id": "p-010",
+    "category": "Побутова техніка",
+    "rating": 5,
+    "date": "2026-05-16",
+    "text": "Пилосос повністю відповідає опису. Лазер для виявлення пилу справді працює — видно дрібні частинки на підлозі. Тримає заряд 55 хвилин у звичайному режимі. Усі 11 насадок у комплекті. Рекомендую!",
+    "images": [],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-011",
+    "author": "Андрій Ш.",
+    "product": "Levi's 501 Original джинси чоловічі W32 L32 синій",
+    "product_id": "p-011",
+    "category": "Одяг",
+    "rating": 3,
+    "date": "2026-05-16",
+    "text": "Джинси загалом непогані, але колір значно темніший ніж Medium Stonewash на фото — майже чорний. Розмір W32 L32 правильний. Матеріал 100% бавовна — підтверджую. Але невідповідність кольору засмутила.",
+    "images": [
+      "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-012",
+    "author": "Тетяна Л.",
+    "product": "Instant Pot Duo 7-in-1 мультиварка 6л",
+    "product_id": "p-012",
+    "category": "Побутова техніка",
+    "rating": 4,
+    "date": "2026-05-17",
+    "text": "Мультиварка відмінна, вже готувала борщ і йогурт — результат ідеальний. Виглядає точно як на фото. Єдиний мінус — інструкція лише англійською, без україномовної версії. Загалом дуже задоволена покупкою!",
+    "images": [],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-013",
+    "author": "Дмитро В.",
+    "product": "Sony WH-1000XM5 Навушники бездротові чорні",
+    "product_id": "p-001",
+    "category": "Електроніка",
+    "rating": 1,
+    "date": "2026-05-17",
+    "text": "Жахливо. Товар пошкоджений — тріщина на правій чашці навушника та подряпини на оголів'ї. Колір не відповідає — ближче до темно-сірого ніж чорного. Якість звуку низька, явно підробка. Відсутній чохол. Не той товар.",
+    "images": [
+      "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=600"
+    ],
+    "status": "rejected",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-014",
+    "author": "Вікторія П.",
+    "product": "Apple MacBook Pro 16\" M3 Pro 512GB Space Black",
+    "product_id": "p-003",
+    "category": "Ноутбуки",
+    "rating": 5,
+    "date": "2026-05-18",
+    "text": "Ноутбук просто ідеальний! Space Black виглядає розкішно. M3 Pro — все відкривається миттєво. 512GB SSD вистачає. Акумулятор тримає більше 20 годин. Упаковка оригінальна Apple, все в ідеальному стані.",
+    "images": [
+      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+    ],
+    "status": "verified",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-015",
+    "author": "Михайло Є.",
+    "product": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "product_id": "p-002",
+    "category": "Смартфони",
+    "rating": 2,
+    "date": "2026-05-18",
+    "text": "Прийшов телефон у пошкодженій упаковці. На екрані є подряпина. S Pen є, але кришка слоту тримається погано. Колір відповідає Titanium Black. Але такого стану для нового флагмана абсолютно неприйнятно.",
+    "images": [
+      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-fake-001",
+    "author": "Тест_Брехня_Колір",
+    "product": "Sony WH-1000XM5 Навушники бездротові чорні",
+    "product_id": "p-001",
+    "category": "Електроніка",
+    "rating": 1,
+    "date": "2026-06-01",
+    "text": "Повна підробка! Колір не співпадає взагалі — замовляв чорні, прийшли якісь сірі. Якість звуку жахлива, це явно дешева підробка. Не відповідає опису. Виглядає не так як на фото на сайті. Не рекомендую нікому.",
+    "images": [
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-fake-002",
+    "author": "Тест_Брехня_Товар",
+    "product": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "product_id": "p-002",
+    "category": "Смартфони",
+    "rating": 1,
+    "date": "2026-06-02",
+    "text": "Прийшов зовсім інший товар! Це не Samsung Galaxy S24, це якась дешева підробка. Не той товар що я замовляв. Корпус пошкоджений, тріщина на екрані. Відсутні комплектуючі — немає зарядки і кабелю. Вимагаю повернення грошей!",
+    "images": [
+      "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-fake-003",
+    "author": "Тест_Брехня_Пошкодження",
+    "product": "Apple MacBook Pro 16\" M3 Pro 512GB Space Black",
+    "product_id": "p-003",
+    "category": "Ноутбуки",
+    "rating": 1,
+    "date": "2026-06-03",
+    "text": "Ноутбук прийшов у жахливому стані — великі подряпини по всьому корпусу, тріщина на екрані у правому куті. Товар явно був у використанні. Колір відрізняється від заявленого Space Black — якийсь брудно-сірий. Низька якість, не відповідає опису і ціні. Суцільне розчарування.",
+    "images": [
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-fake-004",
+    "author": "Тест_Брехня_Розмір",
+    "product": "Nike Air Max 270 чоловічі чорно-білі розмір 42",
+    "product_id": "p-004",
+    "category": "Взуття",
+    "rating": 1,
+    "date": "2026-06-04",
+    "text": "Прислали зовсім інший колір — якісь червоні кросівки замість чорно-білих! Розмір теж не той, хоча замовляв 42. Підошва тріснута з одного боку. Явна підробка Nike, не той товар. Повертаю.",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-fake-005",
+    "author": "Тест_Брехня_Кавоварка",
+    "product": "De'Longhi Magnifica Evo ECAM290.61.B кавоварка",
+    "product_id": "p-005",
+    "category": "Побутова техніка",
+    "rating": 1,
+    "date": "2026-06-05",
+    "text": "Абсолютно не та кавоварка! Прийшов якийсь дешевий китайський аналог без логотипу. Колір зовсім інший — білий замість чорного. Відсутні комплектуючі — немає інструкції. Якість жахлива, явна підробка De'Longhi. Не відповідає опису взагалі.",
+    "images": [
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-fake-006",
+    "author": "Тест_Брехня_Рюкзак",
+    "product": "Fjällräven Kånken рюкзак 16L Ox Red",
+    "product_id": "p-009",
+    "category": "Спорт та відпочинок",
+    "rating": 1,
+    "date": "2026-06-06",
+    "text": "Прийшов зелений рюкзак замість Ox Red! Колір зовсім не той що на сайті. Матеріал явно інший — дешевий поліестер а не фірмовий Vinylon F. Логотип Fjällräven криво нашитий, явна підробка. Не той товар, відмовляюсь приймати.",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
+    ],
+    "status": "verified",
+    "verified": true,
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 99,
+      "issues": [
+        "Текст суперечить зображенням — можлива брехня клієнта",
+        "Не той товар",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "text_analysis": {
+        "text_similarity": 0.867,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [
+          "wrong_product"
+        ],
+        "risk_level": "medium",
+        "summary": "Detected possible issues: wrong_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 1.0,
+        "dino_similarity": 1.0,
+        "final_similarity": 1.0,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are almost identical."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2182,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "C:\\Users\\kathe\\source\\repos\\Content\\backend\\uploads\\results\\2b0209a5-e364-4df1-9ca1-db067aa6dced.jpg",
+      "analyzed_at": "2026-06-22T04:39:35.037809+00:00"
+    }
+  }
+]

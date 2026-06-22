@@ -1,0 +1,91 @@
+/*
+ * RECONSTRUCTED — you mentioned having your own /styles, which wasn't
+ * uploaded. This is a best-effort stand-in built from every `bg-*`,
+ * `text-*`, `border-*` token actually used across the page components
+ * (bg-primary, text-foreground, bg-input-background, bg-card, bg-accent,
+ * border-border, *-foreground variants). If you have the real file,
+ * drop it in here instead — nothing else in the project depends on the
+ * specific values, only on the token *names* existing.
+ *
+ * Plain Tailwind colors used directly elsewhere (bg-red-50, text-gray-500,
+ * bg-white, ...) need no setup — they're built into Tailwind's default
+ * palette already.
+ */
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #ffffff;
+  --foreground: #18181b;
+
+  --card: #ffffff;
+  --card-foreground: #18181b;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --input-background: #fafafa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+
+    --card: #18181b;
+    --card-foreground: #fafafa;
+
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+
+    --muted: #27272a;
+    --muted-foreground: #a1a1aa;
+
+    --accent: #27272a;
+    --accent-foreground: #fafafa;
+
+    --border: #27272a;
+    --input: #27272a;
+    --input-background: #18181b;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "p-001",
+    "name": "Sony WH-1000XM5 Навушники бездротові чорні",
+    "category": "Електроніка",
+    "description": "Преміальні бездротові навушники з активним шумозаглушенням. Час роботи до 30 годин. Колір: чорний. Комплект: навушники, кабель USB-C, кабель 3.5mm, чохол для зберігання. Вага 250г. Bluetooth 5.2.",
+    "images": [
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600",
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600"
+    ],
+    "date": "2026-04-10"
+  },
+  {
+    "id": "p-002",
+    "name": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "category": "Смартфони",
+    "description": "Флагманський смартфон Samsung. Екран 6.8\" Dynamic AMOLED 2X, 120Hz. Процесор Snapdragon 8 Gen 3. Камера 200MP. Вбудований S Pen. Android 14. Колір: Titanium Black.",
+    "images": [
+      "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600",
+      "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600"
+    ],
+    "date": "2026-04-12"
+  },
+  {
+    "id": "p-003",
+    "name": "Apple MacBook Pro 16\" M3 Pro 512GB Space Black",
+    "category": "Ноутбуки",
+    "description": "Ноутбук Apple MacBook Pro 16\" з чіпом M3 Pro. 18GB RAM, 512GB SSD. Екран Liquid Retina XDR. Колір: Space Black. Автономність до 22 годин. MagSafe 3, Thunderbolt 4.",
+    "images": [
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600",
+      "https://images.unsplash.com/photo-1611186871525-5c77f5c87491?w=600"
+    ],
+    "date": "2026-04-15"
+  },
+  {
+    "id": "p-004",
+    "name": "Nike Air Max 270 чоловічі чорно-білі розмір 42",
+    "category": "Взуття",
+    "description": "Чоловічі кросівки Nike Air Max 270. Розмір EU 42 / US 8.5. Колір: чорний/білий. Підошва Air Max 270 — найбільша повітряна підошва у спадщині Nike. Матеріал верху: сітка та синтетика.",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600"
+    ],
+    "date": "2026-04-18"
+  },
+  {
+    "id": "p-005",
+    "name": "De'Longhi Magnifica Evo ECAM290.61.B кавоварка",
+    "category": "Побутова техніка",
+    "description": "Повністю автоматична кавомашина. Вбудований кавомолок. Тиск 15 бар. Потужність 1450W. Ємність резервуара 1.8л. Колір: чорний. Програми: еспресо, капучино, лате. Функція гарячого молока.",
+    "images": [
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600",
+      "https://images.unsplash.com/photo-1514066558159-fc8c737ef259?w=600"
+    ],
+    "date": "2026-04-20"
+  },
+  {
+    "id": "p-006",
+    "name": "Apple iPad Air 5 64GB Wi-Fi Blue",
+    "category": "Планшети",
+    "description": "Планшет Apple iPad Air 5-го покоління. Чіп M1. Екран 10.9\" Liquid Retina. 64GB пам'яті. Wi-Fi 6. Колір: синій (Blue). Touch ID. Підтримка Apple Pencil 2-го покоління та Magic Keyboard.",
+    "images": [
+      "https://images.unsplash.com/photo-1544244015-0df4592987d0?w=600",
+      "https://images.unsplash.com/photo-1561154464-82e9adf32764?w=600"
+    ],
+    "date": "2026-04-22"
+  },
+  {
+    "id": "p-007",
+    "name": "Adidas Ultraboost 22 жіночі білі розмір 38",
+    "category": "Взуття",
+    "description": "Жіночі бігові кросівки Adidas Ultraboost 22. Розмір EU 38 / UK 5. Колір: хмарний білий (Cloud White). Підошва Boost для максимального повернення енергії. Верх Primeknit+. Вага 290г.",
+    "images": [
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600",
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600"
+    ],
+    "date": "2026-04-25"
+  },
+  {
+    "id": "p-008",
+    "name": "LG 55\" OLED C3 4K Smart TV 2023",
+    "category": "Побутова техніка",
+    "description": "Телевізор LG OLED55C3 з екраном 55\". Роздільна здатність 4K UHD. Технологія OLED evo. Процесор α9 AI 4K Gen6. webOS 23. HDMI 2.1. Dolby Vision IQ, Dolby Atmos. Ігровий режим NVIDIA G-Sync.",
+    "images": [
+      "https://images.unsplash.com/photo-1646861039459-fd9e3aabf3fb?q=80&w=1026&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1571415060716-baff5957e0e9?w=600"
+    ],
+    "date": "2026-04-28"
+  },
+  {
+    "id": "p-009",
+    "name": "Fjällräven Kånken рюкзак 16L Ox Red",
+    "category": "Спорт та відпочинок",
+    "description": "Культовий шведський рюкзак Fjällräven Kånken. Об'єм 16 літрів. Колір: Ox Red (темно-червоний). Матеріал Vinylon F — стійкий до вологи та зносу. Розміри 38×27×13 см. Вага 300г. Знімна сидіння-подушка.",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
+      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600"
+    ],
+    "date": "2026-05-01"
+  },
+  {
+    "id": "p-010",
+    "name": "Dyson V15 Detect Absolute пилосос бездротовий",
+    "category": "Побутова техніка",
+    "description": "Бездротовий пилосос Dyson V15 Detect Absolute. Потужність всмоктування 240 AW. Лазерне виявлення пилу. Час роботи до 60 хвилин. Ємність 0.76л. Комплект: 11 насадок. HEPA-фільтрація 99.99%.",
+    "images": [
+      ""
+    ],
+    "date": "2026-05-03"
+  },
+  {
+    "id": "p-011",
+    "name": "Levi's 501 Original джинси чоловічі W32 L32 синій",
+    "category": "Одяг",
+    "description": "Класичні чоловічі джинси Levi's 501 Original Fit. Розмір W32 L32. Колір: Medium Stonewash (середній синій). 100% бавовна. Класичний прямий крій. Застібка на ґудзики. Вироблено в Єгипті.",
+    "images": [
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600",
+      "https://images.unsplash.com/photo-1475178626620-a4d074967452?w=600"
+    ],
+    "date": "2026-05-05"
+  },
+  {
+    "id": "p-012",
+    "name": "Instant Pot Duo 7-in-1 мультиварка 6л",
+    "category": "Побутова техніка",
+    "description": "Мультиварка-скороварка Instant Pot Duo. 7 функцій: скороварка, повільна варка, рисоварка, каструля, парова, йогурт, підігрів. Об'єм 6 літрів. Потужність 1000W. 13 програм приготування. Нержавіюча сталь.",
+    "images": [
+      "https://images.unsplash.com/photo-1544233726-9f1d2b27be8b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "date": "2026-05-08"
+  }
+]

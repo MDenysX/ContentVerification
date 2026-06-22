@@ -1,0 +1,20 @@
+# --- Web framework ---------------------------------------------------------
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+
+# --- ML services (yolo / clip / dino) -------------------------------------
+ultralytics       # yolo_service.py
+opencv-python     # yolo_service.py
+torch
+torchvision       # dino_service.py
+timm              # dino_service.py
+Pillow
+
+# clip_service.py uses OpenAI's original CLIP repo, which is not on PyPI:
+# pip install git+https://github.com/openai/CLIP.git
+# (alternative: swap clip_service.py to use `open_clip_torch` instead, which
+# is actively maintained and IS on PyPI — not done here since it would
+# change CLIPService's public API slightly)
