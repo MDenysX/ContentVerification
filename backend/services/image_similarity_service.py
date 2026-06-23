@@ -69,7 +69,7 @@ class ImageSimilarityService:
         )
 
         # Final decision
-        is_matching = final_similarity >= 0.75
+        is_matching = final_similarity >= 0.60
 
         return {
             "clip_similarity": clip_result["similarity"],
@@ -87,10 +87,10 @@ class ImageSimilarityService:
         Calculate risk level based on similarity.
         """
 
-        if similarity < 0.5:
+        if similarity < 0.4:
             return "high"
 
-        if similarity < 0.75:
+        if similarity < 0.60:
             return "medium"
 
         return "low"

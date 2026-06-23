@@ -1,3 +1,19 @@
+"""
+Minimal JSON-file repository standing in for a database.
+
+Each repository owns one .json file holding a list of objects. Every
+read loads the whole file, every write rewrites the whole file
+(atomically, via a temp-file + rename) under a lock. That's the right
+tradeoff for a small/medium catalog of products and reviews, not for
+high write concurrency.
+
+IMPORTANT: the lock here only protects against concurrent requests
+within a single process. If you run uvicorn with --workers > 1 (or
+multiple processes generally), each process gets its own lock and
+this stops being safe. Run a single worker, or move to a real
+database before scaling out.
+"""
+
 from __future__ import annotations
 
 import json

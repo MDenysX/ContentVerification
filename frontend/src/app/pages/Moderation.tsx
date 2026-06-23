@@ -155,6 +155,13 @@ export function Moderation() {
                   </div>
                 </div>
 
+                {item.reasonLabel && (
+                  <div className="flex items-center gap-2 px-3 py-2 bg-white/70 border border-blue-200 rounded-lg mb-3">
+                    <span className="text-xs font-medium text-blue-500 uppercase tracking-wide shrink-0">Діагноз</span>
+                    <span className="text-sm text-gray-700">{item.reasonLabel}</span>
+                  </div>
+                )}
+
                 {item.issues.length > 0 && (
                   <div>
                     <p className="text-sm mb-2">Виявлені проблеми:</p>

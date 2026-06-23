@@ -133,7 +133,7 @@ class CLIPService:
 
         return {
             "similarity": round(similarity, 4),
-            "is_matching": similarity > 0.65
+            "is_matching": similarity > 0.55  # lowered from 0.65 — CLIP cross-modal is weaker for Ukrainian
         }
 
     def analyze_review(

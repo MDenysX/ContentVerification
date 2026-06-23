@@ -65,6 +65,18 @@ async def import_products(
     file: UploadFile = File(...),
     repo: JSONRepository = Depends(get_product_repo),
 ):
+    """
+    Bulk import from a .json file — array of objects with:
+      id?          string   (optional; generated if absent)
+      name         string   (required)
+      category     string   (required)
+      description  string   (required)
+      images?      string[] (optional; external URLs stored as-is)
+      date?        string   (ignored; always set to today)
+
+    Valid rows are imported; invalid rows are logged in errors[] without
+    aborting the whole batch.
+    """
     if not (file.filename or "").endswith(".json"):
         raise HTTPException(400, "Файл повинен мати розширення .json")
 
@@ -75,6 +87,7 @@ async def import_products(
         raise HTTPException(400, f"Помилка парсингу JSON: {exc}")
 
     raw_items = raw if isinstance(raw, list) else [raw]
+    existing_ids = {p.id for p in repo.list()}
 
     created: list[Product] = []
     errors: list[str] = []
@@ -103,9 +116,14 @@ async def import_products(
                     if url_str and url_str.startswith(("http://", "https://")):
                         images.append(url_str)
 
+            new_id = str(item.get("id") or uuid.uuid4())
+            if new_id in existing_ids:
+                errors.append(f"рядок {idx + 1}: id '{new_id}' вже існує — пропущено")
+                continue
+
             created.append(
                 Product(
-                    id=str(item.get("id") or uuid.uuid4()),
+                    id=new_id,
                     name=name,
                     category=category,
                     description=description,
@@ -132,6 +150,12 @@ def get_product(product_id: str, repo: JSONRepository = Depends(get_product_repo
     if not product:
         raise HTTPException(404, "Product not found")
     return product
+
+
+@router.delete("/{product_id}", status_code=204)
+def delete_product(product_id: str, repo: JSONRepository = Depends(get_product_repo)):
+    if not repo.delete(product_id):
+        raise HTTPException(404, "Product not found")
 
 
 @router.post("", response_model=Product, status_code=201)

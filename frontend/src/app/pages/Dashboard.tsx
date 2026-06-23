@@ -7,7 +7,11 @@ import type { DashboardStats, ProblemType, WeeklyPoint } from "../lib/api";
 // Backend only returns {name, value} for problem types — color is a display
 // concern, assigned client-side in the order the backend ranks them (most
 // common issue first, per problemTypes.most_common() in dashboard.py).
-const PROBLEM_COLORS = ['#ef4444', '#8b5cf6', '#f59e0b', '#3b82f6', '#ec4899', '#14b8a6'];
+const PROBLEM_COLORS = [
+  '#ef4444', '#8b5cf6', '#f59e0b', '#3b82f6', '#ec4899', '#14b8a6',
+  '#10b981', '#f97316', '#6366f1', '#84cc16', '#e11d48', '#0ea5e9',
+  '#a855f7', '#d97706',
+];
 
 export function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -92,8 +96,9 @@ export function Dashboard() {
                   <XAxis dataKey="day" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="positive" fill="#22a039" radius={[8, 8, 0, 0]} id="bar-positive" />
-                  <Bar dataKey="negative" fill="#ef4444" radius={[8, 8, 0, 0]} id="bar-negative" />
+                  <Bar dataKey="verified" fill="#22a039" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="rejected" fill="#ef4444" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="pending"  fill="#f59e0b" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

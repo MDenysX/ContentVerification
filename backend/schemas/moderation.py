@@ -18,6 +18,7 @@ class AnalysisResult(CamelModel):
     ai_confidence: int  # 0-100
     issues: list[str] = Field(default_factory=list)
     recommendation: str
+    reason_label: Optional[str] = None  # human-readable explanation of the risk logic
 
     # Raw outputs kept for debugging / the "Комплексний аналіз" detail
     # view. These dicts come straight from the underlying services and
@@ -41,6 +42,8 @@ class ModerationQueueItem(CamelModel):
     issues: list[str]
     ai_confidence: int
     recommendation: str
+    reason_label: Optional[str] = None
+    reason_label: Optional[str] = None  # human-readable explanation of the risk logic
 
 
 class ModerationQueueResponse(CamelModel):

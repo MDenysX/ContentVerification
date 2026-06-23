@@ -20,6 +20,11 @@ router = APIRouter(prefix="/reviews", tags=["reviews"])
 
 
 def _find_matching_product(product_name: str, products: list[Product]) -> Optional[Product]:
+    """
+    Reviews reference a product by free-text name — ReviewUpload.tsx has
+    no product picker — so matching to the catalog is best-effort: exact
+    case-insensitive match first, then a substring match either way.
+    """
     name_lower = product_name.strip().lower()
     if not name_lower:
         return None
@@ -134,6 +139,7 @@ async def import_reviews(
 
     raw_items = raw if isinstance(raw, list) else [raw]
     products = product_repo.list()
+    existing_ids = {r.id for r in review_repo.list()}
 
     created: list[Review] = []
     errors: list[str] = []
@@ -158,9 +164,14 @@ async def import_reviews(
                 if str(u).strip().startswith(("http://", "https://"))
             ]
 
+            new_id = str(item.get("id") or uuid.uuid4())
+            if new_id in existing_ids:
+                errors.append(f"item {idx}: id '{new_id}' вже існує — пропущено")
+                continue
+
             created.append(
                 Review(
-                    id=str(item.get("id") or uuid.uuid4()),
+                    id=new_id,
                     author=author,
                     product=product,
                     product_id=matched.id if matched else None,
@@ -206,12 +217,8 @@ async def analyze_review(
     result = await run_in_threadpool(rec_service.analyze_review, review=review, product=product)
 
     review.analysis = result
-    # Auto-decision based on risk level.
-    # "medium" stays "pending" — requires manual moderation.
-    if result.risk_level == "high":
-        review.status = "rejected"
-    elif result.risk_level == "low":
-        review.status = "verified"
+    # Status is NOT set automatically — moderator decides manually
+    # via the action buttons on the ReviewDetail page.
     review_repo.update(review.id, review)
 
     return result

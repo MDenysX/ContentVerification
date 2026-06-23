@@ -83,7 +83,7 @@
     "category": "Побутова техніка",
     "description": "Телевізор LG OLED55C3 з екраном 55\". Роздільна здатність 4K UHD. Технологія OLED evo. Процесор α9 AI 4K Gen6. webOS 23. HDMI 2.1. Dolby Vision IQ, Dolby Atmos. Ігровий режим NVIDIA G-Sync.",
     "images": [
-      "https://images.unsplash.com/photo-1646861039459-fd9e3aabf3fb?q=80&w=1026&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1593359677879-a4bb92f829e1?w=600",
       "https://images.unsplash.com/photo-1571415060716-baff5957e0e9?w=600"
     ],
     "date": "2026-04-28"
@@ -105,7 +105,7 @@
     "category": "Побутова техніка",
     "description": "Бездротовий пилосос Dyson V15 Detect Absolute. Потужність всмоктування 240 AW. Лазерне виявлення пилу. Час роботи до 60 хвилин. Ємність 0.76л. Комплект: 11 насадок. HEPA-фільтрація 99.99%.",
     "images": [
-      ""
+      "/static/products/vacuum.webp"
     ],
     "date": "2026-05-03"
   },
@@ -126,8 +126,28 @@
     "category": "Побутова техніка",
     "description": "Мультиварка-скороварка Instant Pot Duo. 7 функцій: скороварка, повільна варка, рисоварка, каструля, парова, йогурт, підігрів. Об'єм 6 літрів. Потужність 1000W. 13 програм приготування. Нержавіюча сталь.",
     "images": [
-      "https://images.unsplash.com/photo-1544233726-9f1d2b27be8b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      "/static/products/pot1.jpg"
     ],
-    "date": "2026-05-08"
+    "date": "2026-06-23"
+  },
+  {
+    "id": "p-013",
+    "name": "Тарілка керамічна біла 26 см",
+    "category": "Побутова техніка",
+    "description": "Обідня тарілка з високоякісної кераміки. Діаметр 26 см. Колір: білий. Матеріал: порцеляна. Безпечна для мікрохвильової печі та посудомийної машини. Без тріщин та сколів.",
+    "images": [
+      "/static/products/plate1.jpg"
+    ],
+    "date": "2026-06-23"
+  },
+  {
+    "id": "p-014",
+    "name": "Склянка скляна прозора 350 мл",
+    "category": "Побутова техніка",
+    "description": "Склянка з прозорого боросилікатного скла. Об'єм 350 мл. Висота 12 см. Термостійка. Підходить для гарячих і холодних напоїв. Без тріщин та пошкоджень.",
+    "images": [
+      "https://image.maudau.com.ua/webp/size/xl/products/38/2c/7e/382c7eec-06c7-434d-9f8c-2b719074322d.jpg"
+    ],
+    "date": "2026-06-23"
   }
 ]

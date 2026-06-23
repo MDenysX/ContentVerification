@@ -18,6 +18,7 @@ const CATEGORIES = [
   'Спорт та відпочинок',
   'Краса та здоров\'я',
   'Книги',
+  'Посуд',
   'Інше',
 ];
 
@@ -30,7 +31,8 @@ const EXAMPLE_JSON = `[
     "product": "Бездротові навушники Sony",
     "rating": 2,
     "date": "15.04.2026",
-    "text": "Замовив чорні навушники, а прийшли сірі. Крім того, якість звуку не відповідає заявленій. Виглядають як підробка."
+    "text": "Замовив чорні навушники, а прийшли сірі.",
+    "images": ["https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600"]
   },
   {
     "id": "2",
@@ -38,7 +40,8 @@ const EXAMPLE_JSON = `[
     "product": "Смартфон Samsung Galaxy S24",
     "rating": 4,
     "date": "20.05.2026",
-    "text": "Непоганий телефон, але колір трохи відрізняється від фото."
+    "text": "Непоганий телефон, але колір трохи відрізняється від фото.",
+    "images": []
   }
 ]`;
 
@@ -282,21 +285,49 @@ export function ReviewUpload() {
 
             {/* Product */}
             <div>
-              <label className="block text-sm text-foreground mb-1.5">
-                Назва товару <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={form.product}
-                onChange={e => { setForm(prev => ({ ...prev, product: e.target.value })); setErrors(prev => ({ ...prev, product: '' })); }}
-                placeholder="Наприклад: Бездротові навушники Sony"
-                className={`w-full px-4 py-2.5 bg-input-background text-foreground border rounded-lg outline-none focus:ring-2 focus:ring-primary/30 text-sm ${errors.product ? 'border-red-400' : 'border-border'}`}
-              />
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-sm text-foreground">
+                  Назва товару <span className="text-red-500">*</span>
+                </label>
+                <div className="flex gap-0.5 p-0.5 bg-accent/40 rounded-lg">
+                  <button type="button"
+                    onClick={() => setProductInputMode('select')}
+                    className={`px-2.5 py-1 rounded text-xs transition-colors ${productInputMode === 'select' ? 'bg-white text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
+                    Зі списку
+                  </button>
+                  <button type="button"
+                    onClick={() => setProductInputMode('manual')}
+                    className={`px-2.5 py-1 rounded text-xs transition-colors ${productInputMode === 'manual' ? 'bg-white text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
+                    Вручну
+                  </button>
+                </div>
+              </div>
+              {productInputMode === 'select' ? (
+                <select
+                  value={form.product}
+                  onChange={e => { setForm(prev => ({ ...prev, product: e.target.value })); setErrors(prev => ({ ...prev, product: '' })); }}
+                  className={`w-full px-4 py-2.5 bg-input-background text-foreground border rounded-lg outline-none focus:ring-2 focus:ring-primary/30 text-sm ${errors.product ? 'border-red-400' : 'border-border'}`}
+                >
+                  <option value="">Оберіть товар зі списку...</option>
+                  {[...products].sort((a, b) => a.name.localeCompare(b.name)).map(p => (
+                    <option key={p.id} value={p.name}>{p.name}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="text"
+                  value={form.product}
+                  onChange={e => { setForm(prev => ({ ...prev, product: e.target.value })); setErrors(prev => ({ ...prev, product: '' })); }}
+                  placeholder="Наприклад: Бездротові навушники Sony"
+                  className={`w-full px-4 py-2.5 bg-input-background text-foreground border rounded-lg outline-none focus:ring-2 focus:ring-primary/30 text-sm ${errors.product ? 'border-red-400' : 'border-border'}`}
+                />
+              )}
               {errors.product && <p className="text-red-500 text-xs mt-1">{errors.product}</p>}
               <p className="text-muted-foreground text-xs mt-1">
-                Має збігатися (або частково) з назвою товару в каталозі — інакше AI-аналіз не зможе порівняти текст і фото з еталоном.
+                Має збігатися з назвою товару в каталозі — інакше AI-аналіз не зможе порівняти текст і фото з еталоном.
               </p>
             </div>
+
 
             {/* Category */}
             <div>
@@ -573,6 +604,7 @@ export function ReviewUpload() {
               <p className="text-xs text-muted-foreground"><span className="text-foreground">rating</span> — оцінка від 1 до 5</p>
               <p className="text-xs text-muted-foreground"><span className="text-foreground">date</span> — дата у форматі DD.MM.YYYY</p>
               <p className="text-xs text-muted-foreground"><span className="text-foreground">text</span> — текст відгуку</p>
+              <p className="text-xs text-muted-foreground"><span className="text-foreground">images</span> — масив URL-посилань на фото (необов'язково)</p>
             </div>
           </div>
         </div>

@@ -32,17 +32,18 @@ def get_stats(
 def get_weekly(review_repo: JSONRepository = Depends(get_review_repo)):
     today = date_cls.today()
     days = [today - timedelta(days=i) for i in range(6, -1, -1)]
-    counts = {d.isoformat(): {"verified": 0, "rejected": 0} for d in days}
+    counts = {d.isoformat(): {"verified": 0, "rejected": 0, "pending": 0} for d in days}
 
     for r in review_repo.list():
-        if r.date in counts and r.status in ("verified", "rejected"):
+        if r.date in counts and r.status in ("verified", "rejected", "pending"):
             counts[r.date][r.status] += 1
 
     return [
         WeeklyPoint(
-            day=_WEEKDAY_LABELS[d.weekday()],
-            positive=counts[d.isoformat()]["verified"],
-            negative=counts[d.isoformat()]["rejected"],
+            day=f"{d.day:02d}.{d.month:02d}",   # "16.06", "17.06" — unique, no repeats
+            verified=counts[d.isoformat()]["verified"],
+            rejected=counts[d.isoformat()]["rejected"],
+            pending=counts[d.isoformat()]["pending"],
         )
         for d in days
     ]

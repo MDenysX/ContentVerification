@@ -6,14 +6,70 @@
     "product_id": "p-001",
     "category": "Електроніка",
     "rating": 2,
-    "date": "2026-05-10",
+    "date": "2026-06-16",
     "text": "Замовив чорні навушники, а прийшли сірі. Крім того, якість звуку не відповідає заявленій — чую явний дисбаланс між вухами. Виглядають як підробка. У комплекті не було чохла для зберігання.",
     "images": [
       "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 92,
+      "issues": [
+        "Підробка або неоригінальний товар",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.9766,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "counterfeit"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: counterfeit."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.8322,
+        "dino_similarity": 0.7004,
+        "final_similarity": 0.7663,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are visually similar."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1819,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.2615,
+            "bbox": {
+              "x1": 237,
+              "y1": 127,
+              "x2": 296,
+              "y2": 401
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/959aa3ef-6a96-4195-8f3e-ce2ea4adcead.jpg",
+      "analyzed_at": "2026-06-23T06:24:24.441429+00:00"
+    }
   },
   {
     "id": "r-002",
@@ -22,14 +78,54 @@
     "product_id": "p-002",
     "category": "Смартфони",
     "rating": 5,
-    "date": "2026-05-11",
+    "date": "2026-06-16",
     "text": "Чудовий смартфон! Все повністю відповідає опису. Колір такий, як на фото. S Pen вже в комплекті — дуже зручно. Камера 200MP просто вражає. Упакований чудово, жодних пошкоджень. Рекомендую!",
     "images": [
       "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600"
     ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 39,
+      "issues": [
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.7257,
+        "is_matching": true,
+        "sentiment": "positive",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "Review appears positive."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.6058,
+        "dino_similarity": 0.2637,
+        "final_similarity": 0.4347,
+        "is_matching": false,
+        "risk_level": "high",
+        "summary": "Images are significantly different."
+      },
+      "text_image_analysis": {
+        "similarity": 0.209,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/5f6bdd54-3d25-4033-8bac-7c3e9f2cc692.jpg",
+      "analyzed_at": "2026-06-23T06:24:34.001126+00:00"
+    }
   },
   {
     "id": "r-003",
@@ -38,14 +134,72 @@
     "product_id": "p-003",
     "category": "Ноутбуки",
     "rating": 3,
-    "date": "2026-05-12",
+    "date": "2026-06-16",
     "text": "Ноутбук загалом працює, але на екрані є маленька тріщина в нижньому лівому куті. Не помітив відразу при отриманні, тільки вдома при детальному огляді. Колір відповідає, але такого дефекту не очікував.",
     "images": [
       "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 47,
+      "issues": [
+        "Товар пошкоджений",
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.5739,
+        "is_matching": false,
+        "sentiment": "neutral",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "medium",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.7185,
+        "dino_similarity": 0.6463,
+        "final_similarity": 0.6824,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1859,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.7538,
+            "bbox": {
+              "x1": 130,
+              "y1": 268,
+              "x2": 548,
+              "y2": 384
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/725b0f4c-a04e-4c00-a5b1-e63e4c0effe2.jpg",
+      "analyzed_at": "2026-06-23T06:24:43.437438+00:00"
+    }
   },
   {
     "id": "r-004",
@@ -54,14 +208,69 @@
     "product_id": "p-004",
     "category": "Взуття",
     "rating": 4,
-    "date": "2026-05-13",
+    "date": "2026-06-16",
     "text": "Кросівки виглядають саме так, як на фото. Якість матеріалу відмінна. Єдине зауваження — в коробці не було обіцяного запасного шнурка. Розмір відповідає таблиці. Підошва дійсно дуже м'яка.",
     "images": [
       "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600"
     ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 48,
+      "issues": [
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.6729,
+        "is_matching": false,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.6774,
+        "dino_similarity": 0.5113,
+        "final_similarity": 0.5943,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1587,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.6874,
+            "bbox": {
+              "x1": 161,
+              "y1": 141,
+              "x2": 296,
+              "y2": 258
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/52933c15-a89b-49a3-a7a8-491358e53637.jpg",
+      "analyzed_at": "2026-06-23T06:24:53.316795+00:00"
+    }
   },
   {
     "id": "r-005",
@@ -70,14 +279,58 @@
     "product_id": "p-005",
     "category": "Побутова техніка",
     "rating": 1,
-    "date": "2026-05-13",
+    "date": "2026-06-16",
     "text": "Прийшла кавоварка зовсім інша модель — не Magnifica Evo, а якийсь дешевий аналог без логотипу. Колір теж інший — сірий замість чорного. Явна підробка або пересортиця. Відправляю назад.",
     "images": [
       "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
     ],
     "status": "rejected",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 98,
+      "issues": [
+        "Якість не відповідає опису",
+        "Підробка або неоригінальний товар",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.8784,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "low_quality",
+          "counterfeit"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: low_quality, counterfeit."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.941,
+        "dino_similarity": 0.6968,
+        "final_similarity": 0.8189,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are visually similar."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1972,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/359111f0-bed2-4d4d-91a3-2e2a6200ae38.jpg",
+      "analyzed_at": "2026-06-23T06:25:03.929355+00:00"
+    }
   },
   {
     "id": "r-006",
@@ -86,14 +339,61 @@
     "product_id": "p-006",
     "category": "Планшети",
     "rating": 5,
-    "date": "2026-05-14",
+    "date": "2026-06-17",
     "text": "Планшет ідеальний! Колір синій саме такий, як я очікувала. Екран яскравий, чіп M1 — все дуже швидко. Упаковка заводська, нова. Apple Pencil куплений окремо, сумісність підтверджую — все чудово.",
     "images": [
       "https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?w=600"
     ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 43,
+      "issues": [
+        "Текст відгуку не відповідає фото відгуку",
+        "Аналіз зображень недоступний"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Проблеми виявлено лише в тексті — зображення не підтверджує",
+      "text_analysis": {
+        "text_similarity": 0.6791,
+        "is_matching": false,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": null,
+      "text_image_analysis": {
+        "similarity": 0.1943,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.3144,
+            "bbox": {
+              "x1": 135,
+              "y1": 0,
+              "x2": 154,
+              "y2": 198
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/cb4b74aa-5535-426e-a40d-8187b89c0e78.jpg",
+      "analyzed_at": "2026-06-23T06:23:53.432652+00:00"
+    }
   },
   {
     "id": "r-007",
@@ -102,14 +402,91 @@
     "product_id": "p-007",
     "category": "Взуття",
     "rating": 2,
-    "date": "2026-05-14",
+    "date": "2026-06-17",
     "text": "Замовляв білі Ultraboost, прийшли із жовтим відтінком — явно не Cloud White. На підошві є подряпини, схоже що б/у. Розмір 38 відповідає, але якість незадовільна. Низька якість не відповідає ціні.",
     "images": [
       "https://images.unsplash.com/photo-1539185441755-769473a23570?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 46,
+      "issues": [
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Зображення не збігається з еталоном",
+      "text_analysis": {
+        "text_similarity": 0.8881,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "low",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.6125,
+        "dino_similarity": 0.5005,
+        "final_similarity": 0.5565,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2166,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 3,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.5447,
+            "bbox": {
+              "x1": 219,
+              "y1": 162,
+              "x2": 289,
+              "y2": 238
+            }
+          },
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.3022,
+            "bbox": {
+              "x1": 331,
+              "y1": 181,
+              "x2": 384,
+              "y2": 251
+            }
+          },
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.2671,
+            "bbox": {
+              "x1": 246,
+              "y1": 97,
+              "x2": 384,
+              "y2": 186
+            }
+          }
+        ],
+        "severity": "medium",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Moderate product damage detected."
+      },
+      "result_image": "/static/results/53c87a17-4bb7-4550-b7ae-84e934103dcf.jpg",
+      "analyzed_at": "2026-06-23T06:24:02.927096+00:00"
+    }
   },
   {
     "id": "r-008",
@@ -118,14 +495,47 @@
     "product_id": "p-008",
     "category": "Побутова техніка",
     "rating": 5,
-    "date": "2026-05-15",
+    "date": "2026-06-17",
     "text": "Телевізор перевершив усі очікування. OLED-панель просто фантастична — чорний колір ідеальний, контрастність неймовірна. Доставили акуратно, упакований відмінно. webOS зручний. HDR-контент виглядає приголомшливо.",
     "images": [
       "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600"
     ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 50,
+      "issues": [
+        "Текст відгуку не відповідає фото відгуку",
+        "Аналіз зображень недоступний"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Проблеми виявлено лише в тексті — зображення не підтверджує",
+      "text_analysis": {
+        "text_similarity": 0.7546,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "low",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": null,
+      "text_image_analysis": {
+        "similarity": 0.2535,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/11f9d701-11f0-4987-a709-4197decf1aee.jpg",
+      "analyzed_at": "2026-06-23T06:24:04.995014+00:00"
+    }
   },
   {
     "id": "r-009",
@@ -134,14 +544,53 @@
     "product_id": "p-009",
     "category": "Спорт та відпочинок",
     "rating": 2,
-    "date": "2026-05-15",
+    "date": "2026-06-17",
     "text": "Колір зовсім не Ox Red — прийшов яскраво помаранчевий. Матеріал відрізняється від оригінального Vinylon F — відчуття дешевого поліестеру. Логотип криво пришитий. Підозрюю підробку. Відсутні комплектуючі — не було сидіння-подушки.",
     "images": [
       "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "low",
+      "ai_confidence": 69,
+      "issues": [
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Можливо верифікувати",
+      "reason_label": "Текст і зображення відповідають еталону",
+      "text_analysis": {
+        "text_similarity": 0.8526,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "low",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.9033,
+        "dino_similarity": 0.8804,
+        "final_similarity": 0.8919,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are visually similar."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2095,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/07ae0179-d544-4d99-9b8d-d2de0c19502b.jpg",
+      "analyzed_at": "2026-06-23T06:24:14.618671+00:00"
+    }
   },
   {
     "id": "r-010",
@@ -150,12 +599,45 @@
     "product_id": "p-010",
     "category": "Побутова техніка",
     "rating": 5,
-    "date": "2026-05-16",
+    "date": "2026-06-18",
     "text": "Пилосос повністю відповідає опису. Лазер для виявлення пилу справді працює — видно дрібні частинки на підлозі. Тримає заряд 55 хвилин у звичайному режимі. Усі 11 насадок у комплекті. Рекомендую!",
-    "images": [],
+    "images": [
+      "/static/products/vacuum1.webp"
+    ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 75,
+      "issues": [
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.5795,
+        "is_matching": false,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.8175,
+        "dino_similarity": 0.9024,
+        "final_similarity": 0.8599,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are visually similar."
+      },
+      "text_image_analysis": {
+        "similarity": 0.158,
+        "is_matching": false
+      },
+      "defect_analysis": null,
+      "result_image": null,
+      "analyzed_at": "2026-06-23T08:31:00.580812+00:00"
+    }
   },
   {
     "id": "r-011",
@@ -164,14 +646,54 @@
     "product_id": "p-011",
     "category": "Одяг",
     "rating": 3,
-    "date": "2026-05-16",
+    "date": "2026-06-18",
     "text": "Джинси загалом непогані, але колір значно темніший ніж Medium Stonewash на фото — майже чорний. Розмір W32 L32 правильний. Матеріал 100% бавовна — підтверджую. Але невідповідність кольору засмутила.",
     "images": [
       "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 38,
+      "issues": [
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.7378,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.7997,
+        "dino_similarity": 0.4145,
+        "final_similarity": 0.6071,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2706,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/8fe6f513-1959-4d82-a06f-a7b14bb7d6a0.jpg",
+      "analyzed_at": "2026-06-23T06:23:41.023362+00:00"
+    }
   },
   {
     "id": "r-012",
@@ -180,12 +702,45 @@
     "product_id": "p-012",
     "category": "Побутова техніка",
     "rating": 4,
-    "date": "2026-05-17",
+    "date": "2026-06-18",
     "text": "Мультиварка відмінна, вже готувала борщ і йогурт — результат ідеальний. Виглядає точно як на фото. Єдиний мінус — інструкція лише англійською, без україномовної версії. Загалом дуже задоволена покупкою!",
-    "images": [],
+    "images": [
+      "/static/products/pot.avif"
+    ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "low",
+      "ai_confidence": 63,
+      "issues": [
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Верифікувати",
+      "reason_label": "Текст і зображення відповідають еталону",
+      "text_analysis": {
+        "text_similarity": 0.7573,
+        "is_matching": true,
+        "sentiment": "positive",
+        "problem_categories": [],
+        "risk_level": "low",
+        "summary": "Review appears positive."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.8727,
+        "dino_similarity": 0.84,
+        "final_similarity": 0.8563,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are visually similar."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1715,
+        "is_matching": false
+      },
+      "defect_analysis": null,
+      "result_image": null,
+      "analyzed_at": "2026-06-23T08:29:50.793853+00:00"
+    }
   },
   {
     "id": "r-013",
@@ -194,14 +749,76 @@
     "product_id": "p-001",
     "category": "Електроніка",
     "rating": 1,
-    "date": "2026-05-17",
+    "date": "2026-06-18",
     "text": "Жахливо. Товар пошкоджений — тріщина на правій чашці навушника та подряпини на оголів'ї. Колір не відповідає — ближче до темно-сірого ніж чорного. Якість звуку низька, явно підробка. Відсутній чохол. Не той товар.",
     "images": [
       "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=600"
     ],
     "status": "rejected",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 99,
+      "issues": [
+        "Не той товар",
+        "Товар пошкоджений",
+        "Підробка або неоригінальний товар",
+        "Відсутні комплектуючі",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.9681,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "wrong_product",
+          "damaged_product",
+          "counterfeit",
+          "missing_parts"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: wrong_product, damaged_product, counterfeit, missing_parts."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.8192,
+        "dino_similarity": 0.8744,
+        "final_similarity": 0.8468,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are visually similar."
+      },
+      "text_image_analysis": {
+        "similarity": 0.177,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.5391,
+            "bbox": {
+              "x1": 318,
+              "y1": 252,
+              "x2": 409,
+              "y2": 359
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/c47fd973-1e32-4047-ab6c-c5a765ee6c74.jpg",
+      "analyzed_at": "2026-06-23T06:23:50.547497+00:00"
+    }
   },
   {
     "id": "r-014",
@@ -210,14 +827,91 @@
     "product_id": "p-003",
     "category": "Ноутбуки",
     "rating": 5,
-    "date": "2026-05-18",
+    "date": "2026-06-19",
     "text": "Ноутбук просто ідеальний! Space Black виглядає розкішно. M3 Pro — все відкривається миттєво. 512GB SSD вистачає. Акумулятор тримає більше 20 годин. Упаковка оригінальна Apple, все в ідеальному стані.",
     "images": [
       "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
     ],
     "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 40,
+      "issues": [
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.6135,
+        "is_matching": false,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.8583,
+        "dino_similarity": 0.5018,
+        "final_similarity": 0.6801,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1805,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 3,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.5916,
+            "bbox": {
+              "x1": 11,
+              "y1": 166,
+              "x2": 77,
+              "y2": 199
+            }
+          },
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.2672,
+            "bbox": {
+              "x1": 81,
+              "y1": 145,
+              "x2": 123,
+              "y2": 215
+            }
+          },
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.2567,
+            "bbox": {
+              "x1": 10,
+              "y1": 165,
+              "x2": 80,
+              "y2": 219
+            }
+          }
+        ],
+        "severity": "medium",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Moderate product damage detected."
+      },
+      "result_image": "/static/results/edd38555-a6f9-4283-bbbc-4194d4949895.jpg",
+      "analyzed_at": "2026-06-23T06:23:02.436031+00:00"
+    }
   },
   {
     "id": "r-015",
@@ -226,14 +920,57 @@
     "product_id": "p-002",
     "category": "Смартфони",
     "rating": 2,
-    "date": "2026-05-18",
+    "date": "2026-06-19",
     "text": "Прийшов телефон у пошкодженій упаковці. На екрані є подряпина. S Pen є, але кришка слоту тримається погано. Колір відповідає Titanium Black. Але такого стану для нового флагмана абсолютно неприйнятно.",
     "images": [
       "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 47,
+      "issues": [
+        "Товар пошкоджений",
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.7026,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "medium",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.6782,
+        "dino_similarity": 0.6698,
+        "final_similarity": 0.674,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1671,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/6d177c66-55a7-44ca-b08f-37ccc679133e.jpg",
+      "analyzed_at": "2026-06-23T06:23:12.096731+00:00"
+    }
   },
   {
     "id": "r-fake-001",
@@ -242,14 +979,81 @@
     "product_id": "p-001",
     "category": "Електроніка",
     "rating": 1,
-    "date": "2026-06-01",
+    "date": "2026-06-19",
     "text": "Повна підробка! Колір не співпадає взагалі — замовляв чорні, прийшли якісь сірі. Якість звуку жахлива, це явно дешева підробка. Не відповідає опису. Виглядає не так як на фото на сайті. Не рекомендую нікому.",
     "images": [
       "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 99,
+      "issues": [
+        "Підробка або неоригінальний товар",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.9554,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "counterfeit"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: counterfeit."
+      },
+      "image_analysis": {
+        "clip_similarity": 1.0,
+        "dino_similarity": 1.0,
+        "final_similarity": 1.0,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are almost identical."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1939,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 2,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.8645,
+            "bbox": {
+              "x1": 0,
+              "y1": 39,
+              "x2": 143,
+              "y2": 209
+            }
+          },
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.2652,
+            "bbox": {
+              "x1": 183,
+              "y1": 73,
+              "x2": 422,
+              "y2": 322
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/c1e7336b-9ad2-485e-860e-51269826523d.jpg",
+      "analyzed_at": "2026-06-23T06:23:21.579684+00:00"
+    }
   },
   {
     "id": "r-fake-002",
@@ -258,14 +1062,60 @@
     "product_id": "p-002",
     "category": "Смартфони",
     "rating": 1,
-    "date": "2026-06-02",
+    "date": "2026-06-19",
     "text": "Прийшов зовсім інший товар! Це не Samsung Galaxy S24, це якась дешева підробка. Не той товар що я замовляв. Корпус пошкоджений, тріщина на екрані. Відсутні комплектуючі — немає зарядки і кабелю. Вимагаю повернення грошей!",
     "images": [
       "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 99,
+      "issues": [
+        "Не той товар",
+        "Товар пошкоджений",
+        "Підробка або неоригінальний товар",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.8476,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "wrong_product",
+          "damaged_product",
+          "counterfeit"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: wrong_product, damaged_product, counterfeit."
+      },
+      "image_analysis": {
+        "clip_similarity": 1.0,
+        "dino_similarity": 1.0,
+        "final_similarity": 1.0,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are almost identical."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2664,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/80920ad3-29ed-410e-95a1-7f2b28aa412e.jpg",
+      "analyzed_at": "2026-06-23T06:23:31.248722+00:00"
+    }
   },
   {
     "id": "r-fake-003",
@@ -274,14 +1124,81 @@
     "product_id": "p-003",
     "category": "Ноутбуки",
     "rating": 1,
-    "date": "2026-06-03",
+    "date": "2026-06-20",
     "text": "Ноутбук прийшов у жахливому стані — великі подряпини по всьому корпусу, тріщина на екрані у правому куті. Товар явно був у використанні. Колір відрізняється від заявленого Space Black — якийсь брудно-сірий. Низька якість, не відповідає опису і ціні. Суцільне розчарування.",
     "images": [
       "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 82,
+      "issues": [
+        "Товар пошкоджений",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.5775,
+        "is_matching": false,
+        "sentiment": "negative",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 1.0,
+        "dino_similarity": 1.0,
+        "final_similarity": 1.0,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are almost identical."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1942,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 2,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.5924,
+            "bbox": {
+              "x1": 33,
+              "y1": 167,
+              "x2": 600,
+              "y2": 480
+            }
+          },
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.2943,
+            "bbox": {
+              "x1": 210,
+              "y1": 167,
+              "x2": 600,
+              "y2": 477
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/f12cab4e-2392-4c8c-b98f-7b34d64bc88b.jpg",
+      "analyzed_at": "2026-06-23T06:22:33.842918+00:00"
+    }
   },
   {
     "id": "r-fake-004",
@@ -290,14 +1207,76 @@
     "product_id": "p-004",
     "category": "Взуття",
     "rating": 1,
-    "date": "2026-06-04",
+    "date": "2026-06-20",
     "text": "Прислали зовсім інший колір — якісь червоні кросівки замість чорно-білих! Розмір теж не той, хоча замовляв 42. Підошва тріснута з одного боку. Явна підробка Nike, не той товар. Повертаю.",
     "images": [
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
     ],
-    "status": "pending",
+    "status": "verified",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 96,
+      "issues": [
+        "Не той товар",
+        "Товар пошкоджений",
+        "Підробка або неоригінальний товар",
+        "Колір не співпадає",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.668,
+        "is_matching": false,
+        "sentiment": "negative",
+        "problem_categories": [
+          "wrong_product",
+          "damaged_product",
+          "counterfeit",
+          "wrong_color"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: wrong_product, damaged_product, counterfeit, wrong_color."
+      },
+      "image_analysis": {
+        "clip_similarity": 1.0,
+        "dino_similarity": 1.0,
+        "final_similarity": 1.0,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are almost identical."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1612,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.6093,
+            "bbox": {
+              "x1": 114,
+              "y1": 103,
+              "x2": 476,
+              "y2": 342
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/4d283811-4011-422b-92cd-9bbebf5ab1e6.jpg",
+      "analyzed_at": "2026-06-23T08:29:24.222859+00:00"
+    }
   },
   {
     "id": "r-fake-005",
@@ -306,14 +1285,58 @@
     "product_id": "p-005",
     "category": "Побутова техніка",
     "rating": 1,
-    "date": "2026-06-05",
+    "date": "2026-06-20",
     "text": "Абсолютно не та кавоварка! Прийшов якийсь дешевий китайський аналог без логотипу. Колір зовсім інший — білий замість чорного. Відсутні комплектуючі — немає інструкції. Якість жахлива, явна підробка De'Longhi. Не відповідає опису взагалі.",
     "images": [
       "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
     ],
     "status": "pending",
     "verified": true,
-    "analysis": null
+    "analysis": {
+      "risk_level": "high",
+      "ai_confidence": 99,
+      "issues": [
+        "Якість не відповідає опису",
+        "Підробка або неоригінальний товар",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
+      "text_analysis": {
+        "text_similarity": 0.9318,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "low_quality",
+          "counterfeit"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: low_quality, counterfeit."
+      },
+      "image_analysis": {
+        "clip_similarity": 1.0,
+        "dino_similarity": 1.0,
+        "final_similarity": 1.0,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images are almost identical."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1985,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/be82257c-bd92-48c0-b58a-8052f4c4cf57.jpg",
+      "analyzed_at": "2026-06-23T06:22:43.241976+00:00"
+    }
   },
   {
     "id": "r-fake-006",
@@ -322,31 +1345,35 @@
     "product_id": "p-009",
     "category": "Спорт та відпочинок",
     "rating": 1,
-    "date": "2026-06-06",
+    "date": "2026-06-20",
     "text": "Прийшов зелений рюкзак замість Ox Red! Колір зовсім не той що на сайті. Матеріал явно інший — дешевий поліестер а не фірмовий Vinylon F. Логотип Fjällräven криво нашитий, явна підробка. Не той товар, відмовляюсь приймати.",
     "images": [
       "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
     ],
-    "status": "verified",
+    "status": "pending",
     "verified": true,
     "analysis": {
       "risk_level": "high",
       "ai_confidence": 99,
       "issues": [
-        "Текст суперечить зображенням — можлива брехня клієнта",
         "Не той товар",
+        "Якість не відповідає опису",
+        "Підробка або неоригінальний товар",
         "Текст відгуку не відповідає фото відгуку"
       ],
       "recommendation": "Відхилити відгук",
+      "reason_label": "Текст суперечить зображенням — можлива брехня клієнта",
       "text_analysis": {
         "text_similarity": 0.867,
         "is_matching": true,
-        "sentiment": "neutral",
+        "sentiment": "negative",
         "problem_categories": [
-          "wrong_product"
+          "wrong_product",
+          "low_quality",
+          "counterfeit"
         ],
-        "risk_level": "medium",
-        "summary": "Detected possible issues: wrong_product."
+        "risk_level": "high",
+        "summary": "Detected possible issues: wrong_product, low_quality, counterfeit."
       },
       "image_analysis": {
         "clip_similarity": 1.0,
@@ -360,6 +1387,130 @@
         "similarity": 0.2182,
         "is_matching": false
       },
+      "defect_analysis": null,
+      "result_image": null,
+      "analyzed_at": "2026-06-23T08:23:14.953207+00:00"
+    }
+  },
+  {
+    "id": "r-yolo-001",
+    "author": "Тест_YOLO_Тріщина_Екран",
+    "product": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "product_id": "p-002",
+    "category": "Смартфони",
+    "rating": 1,
+    "date": "2026-06-21",
+    "text": "Телефон прийшов з великою тріщиною на екрані — скло розбите у верхньому правому куті. Явно впав або вдарили під час доставки. Пошкоджений товар, вимагаю заміни.",
+    "images": [
+      "https://images.unsplash.com/photo-1515833305013-e64177301e04?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 45,
+      "issues": [
+        "Товар пошкоджений",
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.7162,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.5563,
+        "dino_similarity": -0.0004,
+        "final_similarity": 0.278,
+        "is_matching": false,
+        "risk_level": "high",
+        "summary": "Images are significantly different."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2083,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.3262,
+            "bbox": {
+              "x1": 386,
+              "y1": 196,
+              "x2": 513,
+              "y2": 400
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/f00ec1d5-e49c-4dfe-b72c-ef4b4d5a5fc6.jpg",
+      "analyzed_at": "2026-06-23T06:22:05.880236+00:00"
+    }
+  },
+  {
+    "id": "r-yolo-002",
+    "author": "Тест_YOLO_Розбите_Скло",
+    "product": "Apple MacBook Pro 16\" M3 Pro 512GB Space Black",
+    "product_id": "p-003",
+    "category": "Ноутбуки",
+    "rating": 1,
+    "date": "2026-06-21",
+    "text": "Екран ноутбука розбитий — великі тріщини йдуть від кута до центру. Упаковка була цілою, але всередині товар пошкоджений. Неприйнятний стан для нового MacBook.",
+    "images": [
+      "https://images.unsplash.com/photo-1441804238730-210ce1c2cc00?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 33,
+      "issues": [
+        "Товар пошкоджений",
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.5682,
+        "is_matching": false,
+        "sentiment": "negative",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.6656,
+        "dino_similarity": 0.0063,
+        "final_similarity": 0.3359,
+        "is_matching": false,
+        "risk_level": "high",
+        "summary": "Images are significantly different."
+      },
+      "text_image_analysis": {
+        "similarity": 0.24,
+        "is_matching": false
+      },
       "defect_analysis": {
         "has_defects": false,
         "total_defects": 0,
@@ -369,8 +1520,355 @@
         "summary": "No visible defects detected.",
         "recommendation": "No visible product damage detected."
       },
-      "result_image": "C:\\Users\\kathe\\source\\repos\\Content\\backend\\uploads\\results\\2b0209a5-e364-4df1-9ca1-db067aa6dced.jpg",
-      "analyzed_at": "2026-06-22T04:39:35.037809+00:00"
+      "result_image": "/static/results/ef68b82f-b3f8-4746-b03e-b72010105ef8.jpg",
+      "analyzed_at": "2026-06-23T06:22:15.239792+00:00"
+    }
+  },
+  {
+    "id": "r-yolo-003",
+    "author": "Тест_YOLO_Подряпини_Телефон",
+    "product": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "product_id": "p-002",
+    "category": "Смартфони",
+    "rating": 2,
+    "date": "2026-06-21",
+    "text": "Телефон має глибокі подряпини на корпусі та екрані — схоже що вживаний. Продавали як новий, але стан Б/У. Подряпини добре видно на боковій рамці.",
+    "images": [
+      "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 45,
+      "issues": [
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.7274,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [],
+        "risk_level": "medium",
+        "summary": "No major complaint categories detected."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.5819,
+        "dino_similarity": 0.0689,
+        "final_similarity": 0.3254,
+        "is_matching": false,
+        "risk_level": "high",
+        "summary": "Images are significantly different."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2225,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/913d4cd1-e18b-41aa-a735-162a4a5f6e40.jpg",
+      "analyzed_at": "2026-06-23T06:19:52.930242+00:00"
+    }
+  },
+  {
+    "id": "r-yolo-004",
+    "author": "Тест_YOLO_Пошкоджений_Ноутбук",
+    "product": "Apple MacBook Pro 16\" M3 Pro 512GB Space Black",
+    "product_id": "p-003",
+    "category": "Ноутбуки",
+    "rating": 1,
+    "date": "2026-06-21",
+    "text": "Ноутбук прийшов з тріщиною на корпусі та подряпинами на кришці. Кут корпусу явно вдарений. Це не новий товар — продали як новий але це явно б/у або після ремонту.",
+    "images": [
+      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 48,
+      "issues": [
+        "Товар пошкоджений",
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.5823,
+        "is_matching": false,
+        "sentiment": "neutral",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "medium",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.7185,
+        "dino_similarity": 0.6463,
+        "final_similarity": 0.6824,
+        "is_matching": false,
+        "risk_level": "medium",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1823,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.7538,
+            "bbox": {
+              "x1": 130,
+              "y1": 268,
+              "x2": 548,
+              "y2": 384
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/cd3d71ce-1969-453e-89a1-31a477fe1e5f.jpg",
+      "analyzed_at": "2026-06-23T06:22:24.494911+00:00"
+    }
+  },
+  {
+    "id": "r-yolo-005",
+    "author": "Тест_YOLO_Розбитий_Телефон",
+    "product": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+    "product_id": "p-002",
+    "category": "Смартфони",
+    "rating": 1,
+    "date": "2026-06-22",
+    "text": "Телефон повністю розбитий — скло розлетілось на дрібні шматки. Прийшов саме в такому стані. Упаковка пом'ята. Жахливий стан доставки. Повертаю негайно.",
+    "images": [
+      "https://images.unsplash.com/photo-1746006084492-24a8fd02710a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 45,
+      "issues": [
+        "Якість не відповідає опису",
+        "Зображення не відповідає товару",
+        "Текст відгуку не відповідає фото відгуку"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
+      "text_analysis": {
+        "text_similarity": 0.7101,
+        "is_matching": true,
+        "sentiment": "negative",
+        "problem_categories": [
+          "low_quality"
+        ],
+        "risk_level": "high",
+        "summary": "Detected possible issues: low_quality."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.5043,
+        "dino_similarity": 0.1598,
+        "final_similarity": 0.332,
+        "is_matching": false,
+        "risk_level": "high",
+        "summary": "Images are significantly different."
+      },
+      "text_image_analysis": {
+        "similarity": 0.2,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": false,
+        "total_defects": 0,
+        "defect_types": [],
+        "detections": [],
+        "severity": "none",
+        "summary": "No visible defects detected.",
+        "recommendation": "No visible product damage detected."
+      },
+      "result_image": "/static/results/cfa663f3-b031-4a51-9a6e-2c43d4854944.jpg",
+      "analyzed_at": "2026-06-23T06:49:28.390657+00:00"
+    }
+  },
+  {
+    "id": "4dc5e8c4-7d81-41c8-833c-ac2d4cd35bea",
+    "author": "Олексій К.",
+    "product": "Бездротові навушники Sony",
+    "product_id": null,
+    "category": "Електроніка",
+    "rating": 3,
+    "date": "2026-06-23",
+    "text": "Неробочі",
+    "images": [],
+    "status": "pending",
+    "verified": true,
+    "analysis": null
+  },
+  {
+    "id": "r-yolo-006",
+    "author": "Тест_YOLO_Тарілка",
+    "product": "Тарілка керамічна біла 26 см",
+    "product_id": "p-013",
+    "category": "Побутова техніка",
+    "rating": 1,
+    "date": "2026-06-22",
+    "text": "Тарілка прийшла повністю розбита. Тріщини по всьому периметру, осколки в коробці. Пошкодили під час доставки. Вимагаю заміни.",
+    "images": [
+      "/static/products/plate.jpg"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 66,
+      "issues": [
+        "Товар пошкоджений",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Текст і зображення підтверджують проблему — скарга обґрунтована",
+      "text_analysis": {
+        "text_similarity": 0.9554,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "medium",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.9103,
+        "dino_similarity": 0.335,
+        "final_similarity": 0.6227,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1973,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.8797,
+            "bbox": {
+              "x1": 133,
+              "y1": 51,
+              "x2": 413,
+              "y2": 219
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/c38e08db-b1e3-4e94-8ef0-d6580b283995.jpg",
+      "analyzed_at": "2026-06-23T08:29:00.547945+00:00"
+    }
+  },
+  {
+    "id": "r-yolo-007",
+    "author": "Тест_YOLO_Стакан",
+    "product": "Склянка скляна прозора 350 мл",
+    "product_id": "p-014",
+    "category": "Побутова техніка",
+    "rating": 1,
+    "date": "2026-06-22",
+    "text": "Склянка розбита — скло тріснуте наскрізь, уламки розсипались по коробці. Небезпечно розпаковувати. Товар не придатний до використання.",
+    "images": [
+      "https://images.imagerenderer.com/images-medium-large-5/a-cracked-vase-romulo-yanes.jpg"
+    ],
+    "status": "pending",
+    "verified": true,
+    "analysis": {
+      "risk_level": "medium",
+      "ai_confidence": 66,
+      "issues": [
+        "Товар пошкоджений",
+        "Тріщина на товарі"
+      ],
+      "recommendation": "Потребує додаткової перевірки",
+      "reason_label": "Текст і зображення підтверджують проблему — скарга обґрунтована",
+      "text_analysis": {
+        "text_similarity": 0.9548,
+        "is_matching": true,
+        "sentiment": "neutral",
+        "problem_categories": [
+          "damaged_product"
+        ],
+        "risk_level": "medium",
+        "summary": "Detected possible issues: damaged_product."
+      },
+      "image_analysis": {
+        "clip_similarity": 0.8207,
+        "dino_similarity": 0.5111,
+        "final_similarity": 0.6659,
+        "is_matching": true,
+        "risk_level": "low",
+        "summary": "Images have partial similarity."
+      },
+      "text_image_analysis": {
+        "similarity": 0.1929,
+        "is_matching": false
+      },
+      "defect_analysis": {
+        "has_defects": true,
+        "total_defects": 1,
+        "defect_types": [
+          "crack"
+        ],
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "crack",
+            "confidence": 0.7731,
+            "bbox": {
+              "x1": 246,
+              "y1": 90,
+              "x2": 452,
+              "y2": 760
+            }
+          }
+        ],
+        "severity": "low",
+        "summary": "Detected possible defects: crack.",
+        "recommendation": "Minor defects detected."
+      },
+      "result_image": "/static/results/4ff90696-e056-42a5-8505-8bb0c6ed253e.jpg",
+      "analyzed_at": "2026-06-23T08:28:27.419161+00:00"
     }
   }
 ]

@@ -6,6 +6,10 @@ pydantic-settings
 python-multipart
 
 # --- ML services (yolo / clip / dino) -------------------------------------
+# These are heavy (torch alone is ~GBs) and not installed/tested in the
+# environment this backend was generated in. Versions intentionally left
+# unpinned below — pin them yourself once you've confirmed what works with
+# your CUDA/CPU setup.
 ultralytics       # yolo_service.py
 opencv-python     # yolo_service.py
 torch
@@ -18,3 +22,6 @@ Pillow
 # (alternative: swap clip_service.py to use `open_clip_torch` instead, which
 # is actively maintained and IS on PyPI — not done here since it would
 # change CLIPService's public API slightly)
+
+pymorphy3
+pymorphy3-dicts-uk

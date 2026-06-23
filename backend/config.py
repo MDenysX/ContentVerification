@@ -1,3 +1,11 @@
+"""
+Central configuration. Everything is overridable via environment
+variables (or a .env file) prefixed with APP_, e.g.:
+
+    APP_YOLO_MODEL_PATH=models/best.pt
+    APP_CORS_ORIGINS=["http://localhost:5173"]
+"""
+
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict

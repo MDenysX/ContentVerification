@@ -10,8 +10,9 @@ class DashboardStats(CamelModel):
 
 class WeeklyPoint(CamelModel):
     day: str
-    positive: int
-    negative: int
+    verified: int
+    rejected: int
+    pending: int
 
 
 class ProblemType(CamelModel):

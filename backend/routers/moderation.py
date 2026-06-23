@@ -17,6 +17,10 @@ router = APIRouter(prefix="/moderation", tags=["moderation"])
 Action = Literal["approve", "reject", "escalate", "skip"]
 RiskLevel = Literal["low", "medium", "high"]
 
+# Maps a moderator action to the resulting Review.status. "escalate" and
+# "skip" intentionally leave status untouched — there's no dedicated
+# "escalated" state on Review yet; add one if you need to track it
+# beyond this action being logged.
 _ACTION_STATUS = {
     "approve": "verified",
     "reject": "rejected",
@@ -47,6 +51,7 @@ def get_queue(
             issues=r.analysis.issues,
             ai_confidence=r.analysis.ai_confidence,
             recommendation=r.analysis.recommendation,
+            reason_label=r.analysis.reason_label,
         )
         for r in reviews
     ]

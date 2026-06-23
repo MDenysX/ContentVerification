@@ -1,43 +1,39 @@
+import { useContext } from "react";
 import { Outlet, Link, useLocation } from "react-router";
 import {
-  BarChart3,
-  Image as ImageIcon,
-  MessageSquare,
   AlertTriangle,
   FileText,
-  Layers,
-  Tags,
-  CheckSquare,
+  Upload,
   Package,
   Settings,
-  ChevronDown,
-  Upload,
-  LayoutGrid,
   LayoutDashboard,
   PlusCircle,
+  Loader2,
 } from "lucide-react";
+import { DataContext } from "../context/DataContext";
 
 export function Layout() {
   const location = useLocation();
 
-  const isActive = (path: string) => {
-    if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path: string) => location.pathname === path;
+
+  const ctx            = useContext(DataContext);
+  const analyzingAll   = ctx?.analyzingAll   ?? false;
+  const analyzeProgress = ctx?.analyzeProgress ?? null;
 
   const navItems = [
     { path: "/", icon: LayoutDashboard, label: "Дашборд" },
   ];
 
   const analysisItems = [
-    { path: "/reviews", label: "Аналіз відгуків", icon: FileText},
-    { path: '/reviews/upload', label: 'Завантажити відгуки', icon: Upload },
+    { path: "/reviews",        label: "Аналіз відгуків",    icon: FileText },
+    { path: "/reviews/upload", label: "Завантажити відгуки", icon: Upload },
   ];
 
   const moderationItems = [
-    { path: "/moderation", label: "Модерація", icon: Settings},
-    { path: '/products', label: 'Каталог товарів', icon: Package },
-    { path: '/products/upload', label: 'Додати товар', icon: PlusCircle },
+    { path: "/moderation",      label: "Модерація",       icon: Settings },
+    { path: "/products",        label: "Каталог товарів", icon: Package },
+    { path: "/products/upload", label: "Додати товар",    icon: PlusCircle },
   ];
 
   return (
@@ -57,7 +53,6 @@ export function Layout() {
 
         {/* Navigation */}
         <nav className="flex-1 px-3 space-y-6">
-          {/* Main Nav */}
           <div>
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -67,9 +62,7 @@ export function Layout() {
                   key={item.path}
                   to={item.path}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
-                    active
-                      ? "bg-white text-black"
-                      : "text-gray-300 hover:bg-gray-800"
+                    active ? "bg-white text-black" : "text-gray-300 hover:bg-gray-800"
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -79,7 +72,6 @@ export function Layout() {
             })}
           </div>
 
-          {/* Analysis Section */}
           <div>
             <button className="flex items-center justify-between w-full px-3 py-2 text-xs text-gray-400 hover:text-white">
               <span>Модуль аналізу</span>
@@ -93,9 +85,7 @@ export function Layout() {
                     key={item.path}
                     to={item.path}
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
-                      active
-                        ? "text-white bg-gray-800"
-                        : "text-gray-400 hover:text-white hover:bg-gray-800"
+                      active ? "text-white bg-gray-800" : "text-gray-400 hover:text-white hover:bg-gray-800"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -106,7 +96,6 @@ export function Layout() {
             </div>
           </div>
 
-          {/* Moderation Section */}
           <div>
             <button className="flex items-center justify-between w-full px-3 py-2 text-xs text-gray-400 hover:text-white">
               <span>Управління</span>
@@ -120,9 +109,7 @@ export function Layout() {
                     key={item.path}
                     to={item.path}
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
-                      active
-                        ? "text-white bg-gray-800"
-                        : "text-gray-400 hover:text-white hover:bg-gray-800"
+                      active ? "text-white bg-gray-800" : "text-gray-400 hover:text-white hover:bg-gray-800"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -136,8 +123,28 @@ export function Layout() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-auto">
-        <Outlet />
+      <main className="flex-1 overflow-auto flex flex-col">
+        {/* Persistent analysis progress bar */}
+        {analyzingAll && analyzeProgress && (
+          <div className="bg-gray-900 px-6 py-2 flex items-center gap-3 shrink-0">
+            <Loader2 className="w-4 h-4 text-white animate-spin shrink-0" />
+            <div className="flex-1">
+              <div className="flex justify-between text-xs text-gray-300 mb-1">
+                <span>Аналіз відгуків…</span>
+                <span>{analyzeProgress.done} / {analyzeProgress.total}</span>
+              </div>
+              <div className="h-1 bg-gray-700 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-white rounded-full transition-all duration-300"
+                  style={{ width: `${(analyzeProgress.done / analyzeProgress.total) * 100}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+        <div className="flex-1 overflow-auto">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

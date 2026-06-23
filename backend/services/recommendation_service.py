@@ -1,4 +1,27 @@
+"""
+RecommendationService — combines TextAnalysisService, ImageSimilarityService
+and DefectDetectionService into the single moderation verdict the frontend
+expects: a risk level, a confidence percentage, a list of Ukrainian-language
+issues, and a short recommendation string.
+
+Resilience design
+─────────────────
+Each of the three sub-analyses (text, image, defect) is wrapped in its own
+try/except so that a failure in one does NOT kill the whole analysis. The
+remaining signals are still merged into a result; a warning is added to the
+issues list so moderators know something was skipped.
+
+YOLO is optional: if the model file does not exist the DefectDetectionService
+is initialised to None and defect detection is silently skipped. The other two
+services (CLIP text + CLIP/DINOv2 image) continue to work.
+
+Windows note: PIL / cv2 / ultralytics cannot open HTTP URLs as file paths on
+Windows (OSError: [Errno 22]). All image paths are resolved through
+local_image_path() which downloads external URLs to temp files first.
+"""
+
 import logging
+from pathlib import Path
 from typing import Optional
 
 from config import settings
@@ -22,6 +45,7 @@ _TEXT_ISSUE_LABELS = {
     "low_quality":    "Якість не відповідає опису",
     "missing_parts":  "Відсутні комплектуючі",
     "wrong_color":    "Колір не співпадає",
+    "counterfeit":    "Підробка або неоригінальний товар",
 }
 
 _DEFECT_LABELS = {
@@ -41,14 +65,15 @@ _IMAGE_MISMATCH_LABEL = "Зображення не відповідає това
 _RECOMMENDATION_BY_RISK = {
     "high":   "Відхилити відгук",
     "medium": "Потребує додаткової перевірки",
-    "low":    "Можливо верифікувати",
+    "low":    "Верифікувати",
 }
 
 # Human-readable explanation of WHY a certain risk was assigned.
 # Shown alongside the recommendation so the moderator understands the reasoning.
 _REASON_LABELS = {
     "contradiction":       "Текст суперечить зображенням — можлива брехня клієнта",
-    "confirmed_complaint": "Текст і зображення підтверджують проблему — скарга обґрунтована",
+    "confirmed_complaint":    "Текст і зображення підтверджують проблему — скарга обґрунтована",
+    "inconsistent_submission": "Фото у відгуку не відповідає ні товару, ні тексту відгуку — непослідовне подання",
     "text_only":           "Проблеми виявлено лише в тексті — зображення не підтверджує",
     "image_mismatch":      "Зображення не збігається з еталоном",
     "defect_found":        "Виявлено дефекти на фото",
@@ -145,7 +170,17 @@ class RecommendationService:
 
         # ── Defect detection (YOLO) ───────────────────────────────────
         defect_result = None
-        if review_image_url and self.defect_service is not None:
+        # Run YOLO only when the review text explicitly mentions physical
+        # damage. Use simple substring matching directly on the raw text
+        # so it works even when text_result is None (no product linked).
+        _DAMAGE_SUBSTRINGS = [
+            "розбит", "тріщин", "пошкодж", "зламан", "подряпин",
+            "осколк", "тріснут", "crack", "broken", "damaged", "scratch",
+            "дефект", "вм'ятин", "скол",
+        ]
+        _text_lower = review.text.lower()
+        _text_mentions_damage = any(kw in _text_lower for kw in _DAMAGE_SUBSTRINGS)
+        if review_image_url and self.defect_service is not None and _text_mentions_damage:
             try:
                 with local_image_path(review_image_url, settings.uploads_dir) as r_path:
                     defect_result = self.defect_service.analyze_review_image(r_path)
@@ -163,23 +198,19 @@ class RecommendationService:
         # knows the result may be incomplete.
         issues.extend(errors)
 
-        # Make the contradiction reason visible at the top of the issues list
-        # so moderators immediately understand the AI's reasoning.
-        if reason == "contradiction" and reason_label not in issues:
-            issues.insert(0, reason_label)
-        elif reason == "confirmed_complaint" and reason_label not in issues:
-            issues.append(reason_label)
-
         return AnalysisResult(
             risk_level=risk,
             ai_confidence=confidence,
             issues=issues,
             recommendation=_RECOMMENDATION_BY_RISK[risk],
+            reason_label=reason_label,
             text_analysis=text_result,
             image_analysis=image_result,
             text_image_analysis=text_image_result,
             defect_analysis=self._without_result_image(defect_result),
-            result_image=defect_result.get("result_image") if defect_result else None,
+            result_image=self._to_static_url(
+                defect_result.get("result_image") if defect_result else None
+            ),
             analyzed_at=now_iso(),
         )
 
@@ -190,6 +221,21 @@ class RecommendationService:
         if not defect_result:
             return None
         return {k: v for k, v in defect_result.items() if k != "result_image"}
+
+    @staticmethod
+    def _to_static_url(abs_path: Optional[str]) -> Optional[str]:
+        """
+        Convert the absolute filesystem path returned by yolo_service.draw_boxes()
+        to a /static/results/<filename> URL that the frontend can use as <img src>.
+
+        draw_boxes() saves to backend/uploads/results/<uuid>.jpg and returns the
+        absolute path. The FastAPI app mounts uploads/ as /static/, so
+        uploads/results/uuid.jpg → /static/results/uuid.jpg.
+        """
+        if not abs_path:
+            return None
+        filename = Path(abs_path).name
+        return f"/static/results/{filename}"
 
     def _collect_issues(self, text_result, image_result, text_image_result, defect_result) -> list[str]:
         issues: list[str] = []
@@ -203,12 +249,42 @@ class RecommendationService:
                 issues.append(_IMAGE_MISMATCH_LABEL)
         # If what the reviewer says doesn't match what they photograph,
         # flag it explicitly so the moderator sees the inconsistency.
-        if text_image_result and not text_image_result["is_matching"]:
+        # Only show text-image mismatch when YOLO hasn't independently confirmed
+        # that the image really does show damage. If YOLO found a defect, the
+        # image IS consistent with the text (both indicate real damage), so the
+        # "text doesn't match image" message would be misleading.
+        _yolo_confirmed = (
+            defect_result is not None
+            and defect_result["has_defects"]
+            and any(d.get("confidence", 0) >= 0.65 for d in defect_result.get("detections", []))
+        )
+        if text_image_result and not text_image_result["is_matching"] and not _yolo_confirmed:
             label = "Текст відгуку не відповідає фото відгуку"
             if label not in issues:
                 issues.append(label)
-        if defect_result and defect_result["has_defects"]:
+        # Trust YOLO defects only when the review image differs from the
+        # product image. Identical images mean YOLO is reading the clean
+        # product photo — any 'defect' found is noise, not real damage.
+        # Only suppress YOLO when images are near-identical (fake review reusing
+        # product photo). For real damage photos that happen to be similar (broken
+        # glass vs whole glass), YOLO should still contribute.
+        _near_identical = (
+            image_result is not None
+            and image_result.get("final_similarity", 0) >= 0.90
+        )
+        if defect_result and defect_result["has_defects"] and not _near_identical:
+            # Only report defects whose detection confidence meets the threshold.
+            # Low-confidence detections (< 0.45) on unrelated images cause false
+            # positives (e.g. YOLO "finding" cracks in toothbrush photos).
+            _MIN_CONF = 0.45
+            high_conf_types = {
+                d["class_name"]
+                for d in defect_result.get("detections", [])
+                if d.get("confidence", 0) >= _MIN_CONF
+            }
             for dt in defect_result["defect_types"]:
+                if dt not in high_conf_types:
+                    continue   # skip low-confidence detection
                 label = _DEFECT_LABELS.get(dt, f"Дефект: {dt}")
                 if label not in issues:
                     issues.append(label)
@@ -221,6 +297,36 @@ class RecommendationService:
         text_image_result,
         defect_result,
     ) -> tuple[str, str]:
+        """
+        Returns (risk_level, reason_key).
+
+        Core logic — four scenarios when both text and image signals exist:
+
+        ┌─────────────┬─────────────┬──────────────────────────────────────────┐
+        │ text_risk   │ image_risk  │ Interpretation                           │
+        ├─────────────┼─────────────┼──────────────────────────────────────────┤
+        │ high        │ low         │ CONTRADICTION — text claims problems but  │
+        │             │             │ image matches the reference product.      │
+        │             │             │ Strong sign the reviewer is lying.        │
+        │             │             │ → high risk, reject the review.           │
+        ├─────────────┼─────────────┼──────────────────────────────────────────┤
+        │ high        │ high        │ CONFIRMED COMPLAINT — both text and image │
+        │             │             │ signal a problem. Legitimate grievance.   │
+        │             │             │ → medium risk, manual review needed.      │
+        ├─────────────┼─────────────┼──────────────────────────────────────────┤
+        │ low/medium  │ high        │ IMAGE MISMATCH — reviewer sounds fine but │
+        │             │             │ photo doesn't match the product.          │
+        │             │             │ → medium risk, manual review needed.      │
+        ├─────────────┼─────────────┼──────────────────────────────────────────┤
+        │ low         │ low         │ ALL CLEAR — text and images both match.   │
+        │             │             │ → low risk, verify the review.            │
+        └─────────────┴─────────────┴──────────────────────────────────────────┘
+
+        Defect detection (YOLO) is an independent physical signal — actual
+        damage visible in the photo. It raises the final risk one level
+        regardless of the text/image contradiction logic above.
+        """
+
         text_risk   = text_result["risk_level"]   if text_result   else None
         image_risk  = image_result["risk_level"]  if image_result  else None
         defect_risk = _SEVERITY_TO_RISK[defect_result["severity"]] if defect_result else None
@@ -239,10 +345,19 @@ class RecommendationService:
                 reason    = "contradiction"
 
             elif text_bad and image_bad:
-                # Both text and images signal a problem.
-                # Sounds like a genuine complaint → send to manual moderation.
-                base_risk = "medium"
-                reason    = "confirmed_complaint"
+                # Both text and image signal a problem. But check whether the
+                # reviewer's own text matches their own photo:
+                # - If yes  → genuine complaint, reviewer is internally consistent
+                # - If no   → reviewer's photo doesn't match what they wrote either
+                #             (e.g. wrong photo uploaded, or unrelated image).
+                #             This is an "inconsistent submission" — suspicious but
+                #             different from a clean contradiction.
+                if text_image_result is not None and not text_image_result["is_matching"]:
+                    base_risk = "medium"
+                    reason    = "inconsistent_submission"
+                else:
+                    base_risk = "medium"
+                    reason    = "confirmed_complaint"
 
             elif not text_bad and image_bad:
                 # Image doesn't match but text is fine — suspicious.
@@ -256,8 +371,14 @@ class RecommendationService:
 
         elif text_risk is not None:
             # No image comparison possible (no photo on one side).
-            base_risk = text_risk if text_risk == "high" else "medium"
-            reason    = "text_only"
+            # Low text risk (positive/clean review) → recommend verify, not review.
+            if text_risk == "low":
+                base_risk = "low"
+            elif text_risk == "high":
+                base_risk = "high"
+            else:
+                base_risk = "medium"
+            reason = "text_only"
 
         elif image_risk is not None:
             base_risk = image_risk
@@ -266,8 +387,31 @@ class RecommendationService:
         else:
             return "low", "no_signals"
 
-        # ── Physical defects found by YOLO raise risk by one level ───────
-        if defect_risk in ("medium", "high") and base_risk != "high":
+        # Physical defects found by YOLO raise risk only when the review
+        # image actually differs from the product image. When images match
+        # perfectly (is_matching=True), YOLO is inspecting the clean product
+        # photo — any 'defect' it finds is noise or a JPEG artifact, not real
+        # damage. Suppress to avoid polluting the issues list with false data.
+        _near_identical = (
+            image_result is not None
+            and image_result.get("final_similarity", 0) >= 0.90
+        )
+        _yolo_can_boost = reason not in ("confirmed_complaint",)
+
+        # If YOLO found a real defect with high confidence and the current reason
+        # is "contradiction" (text claims damage, image seems to match reference),
+        # the defect is independent physical evidence that overrules the contradiction.
+        # The complaint IS genuine — downgrade from contradiction to confirmed_complaint.
+        _yolo_high_conf = (
+            defect_result is not None
+            and defect_result["has_defects"]
+            and any(d.get("confidence", 0) >= 0.65 for d in defect_result.get("detections", []))
+            and not _near_identical
+        )
+        if reason == "contradiction" and _yolo_high_conf:
+            base_risk = "medium"
+            reason    = "confirmed_complaint"
+        elif defect_risk in ("medium", "high") and base_risk != "high" and not _near_identical and _yolo_can_boost:
             base_risk = "medium" if base_risk == "low" else "high"
             reason = "defect_found" if reason == "all_clear" else reason
 
@@ -281,6 +425,13 @@ class RecommendationService:
         defect_result,
         reason: str = "",
     ) -> int:
+        """
+        Confidence reflects how decisive and consistent the signals are.
+
+        When a contradiction is detected (text vs image), confidence is
+        intentionally boosted — a clear contradiction is itself a strong
+        signal that something is wrong with the review.
+        """
         scores: list[float] = []
 
         if text_result:

@@ -197,7 +197,7 @@ export function ReviewDetail() {
       {/* Images Comparison */}
       <div className="bg-white rounded-2xl p-6 shadow-sm mb-6">
         <h2 className="text-lg mb-4">Порівняння зображень</h2>
-        <div className="grid grid-cols-2 gap-6">
+        <div className={`grid gap-6 ${analysis?.resultImage ? 'grid-cols-3' : 'grid-cols-2'}`}>
           <div>
             <p className="text-sm text-gray-500 mb-2">Зображення з сайту</p>
             {product?.images[0] ? (
@@ -218,6 +218,31 @@ export function ReviewDetail() {
               </div>
             )}
           </div>
+          {analysis?.resultImage && (
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <p className="text-sm text-gray-500">Виявлені дефекти (YOLO)</p>
+                <span className="px-2 py-0.5 bg-orange-50 text-orange-600 text-xs rounded-full">
+                  {(analysis.defectAnalysis as any)?.total_defects ?? 0} об'єкт(ів)
+                </span>
+              </div>
+              <img
+                src={resolveImageUrl(analysis.resultImage)}
+                alt="YOLO bounding boxes"
+                className="w-full h-64 object-cover rounded-xl border-2 border-orange-200"
+              />
+              {((analysis.defectAnalysis as any)?.detections ?? []).length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {((analysis.defectAnalysis as any).detections as Array<{class_name:string; confidence:number}>)
+                    .map((d, i) => (
+                    <span key={i} className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs rounded-full">
+                      {d.class_name} {Math.round(d.confidence * 100)}%
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -254,6 +279,32 @@ export function ReviewDetail() {
               </div>
             </div>
           </div>
+
+          {/* Reason label — why this risk level was assigned */}
+          {analysis.reasonLabel && (
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-white/70 border border-blue-200 rounded-xl mb-4">
+              <span className="text-xs font-medium text-blue-500 uppercase tracking-wide shrink-0">Діагноз</span>
+              <span className="text-sm text-gray-700">{analysis.reasonLabel}</span>
+            </div>
+          )}
+
+          {/* YOLO detections with confidence */}
+          {analysis.defectAnalysis && (analysis.defectAnalysis as any).has_defects && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {((analysis.defectAnalysis as any).detections as Array<{class_name:string;confidence:number}> ?? [])
+                .filter(d => d.confidence >= 0.45)
+                .map((d, i) => (
+                <span key={i} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${
+                  d.confidence >= 0.80 ? 'bg-red-100 text-red-700'
+                  : d.confidence >= 0.60 ? 'bg-orange-100 text-orange-700'
+                  : 'bg-yellow-100 text-yellow-700'
+                }`}>
+                  <span className="w-2 h-2 rounded-full bg-current opacity-60" />
+                  {d.class_name} — {Math.round(d.confidence * 100)}% впевненості
+                </span>
+              ))}
+            </div>
+          )}
 
           {analysis.issues.length > 0 && (
             <div className="space-y-2">

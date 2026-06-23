@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Package, Search, Calendar, Tag, ChevronLeft, ChevronRight, SortAsc, SortDesc, Plus, Loader2 } from 'lucide-react';
+import { Package, Search, Calendar, Tag, ChevronLeft, ChevronRight, SortAsc, SortDesc, Plus, Loader2, Trash2 } from 'lucide-react';
 import { useData } from '../context/DataContext.js';
 import { resolveImageUrl } from '../lib/api';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
@@ -11,7 +11,9 @@ type SortField = 'date' | 'category' | 'name';
 type SortOrder = 'asc' | 'desc';
 
 export function ProductCatalog() {
-  const { products, loadingProducts } = useData();
+  const { products, loadingProducts, deleteProduct } = useData();
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const navigate = useNavigate();
 
   const [search, setSearch] = useState('');
@@ -51,6 +53,16 @@ export function ProductCatalog() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const handleDeleteConfirm = async (id: string) => {
+    setDeletingId(id);
+    setConfirmDeleteId(null);
+    try {
+      await deleteProduct(id);
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -214,9 +226,41 @@ export function ProductCatalog() {
                   </div>
                 )}
 
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground pt-3 border-t border-border mt-auto">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Додано: {formatDate(product.date)}</span>
+                <div className="pt-3 border-t border-border mt-auto">
+                  {confirmDeleteId === product.id ? (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-red-600">Видалити товар?</span>
+                      <div className="flex gap-1.5">
+                        <button
+                          onClick={() => setConfirmDeleteId(null)}
+                          className="px-2.5 py-1 text-xs border border-border rounded-lg hover:bg-accent/50 transition-colors"
+                        >
+                          Скасувати
+                        </button>
+                        <button
+                          onClick={() => handleDeleteConfirm(product.id)}
+                          disabled={deletingId === product.id}
+                          className="px-2.5 py-1 text-xs bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors disabled:opacity-50"
+                        >
+                          {deletingId === product.id ? '...' : 'Видалити'}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>Додано: {formatDate(product.date)}</span>
+                      </div>
+                      <button
+                        onClick={() => setConfirmDeleteId(product.id)}
+                        className="p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                        title="Видалити товар"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
